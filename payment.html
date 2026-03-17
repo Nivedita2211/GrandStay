@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GrandStay Hotel - Payment</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark">G</span>
+          <div class="brand-text">
+            <span class="brand-name">GrandStay</span>
+            <span class="brand-subtitle">Hotel &amp; Suites</span>
+          </div>
+        </div>
+        <nav class="nav">
+          <a href="index.html">Home</a>
+          <a href="rooms.html">Rooms</a>
+          <a href="payment.html">Payment</a>
+        </nav>
+      </header>
+
+      <main>
+        <section class="section booking-section">
+          <div class="section-header">
+            <h2>Booking Details</h2>
+            <p>
+              Review your stay details and enter your information to continue to
+              payment.
+            </p>
+          </div>
+
+          <div class="booking-layout">
+            <div class="booking-form-card">
+              <h3>Guest Information</h3>
+              <form id="bookingForm">
+                <div class="field-group">
+                  <div class="field">
+                    <label for="fullName">Full name</label>
+                    <input
+                      type="text"
+                      id="fullName"
+                      placeholder="John Doe"
+                      required
+                    />
+                  </div>
+                  <div class="field">
+                    <label for="email">Email</label>
+                    <input
+                      type="email"
+                      id="email"
+                      placeholder="you@example.com"
+                      required
+                    />
+                  </div>
+                </div>
+
+                <div class="field-group">
+                  <div class="field">
+                    <label for="phone">Phone</label>
+                    <input
+                      type="tel"
+                      id="phone"
+                      placeholder="+1 555 0123"
+                      required
+                    />
+                  </div>
+                  <div class="field">
+                    <label for="bookingGuests">Guests</label>
+                    <input
+                      type="number"
+                      id="bookingGuests"
+                      min="1"
+                      max="6"
+                      value="2"
+                      required
+                    />
+                  </div>
+                </div>
+
+                <div class="field-group">
+                  <div class="field">
+                    <label for="bookingCheckIn">Check‑in</label>
+                    <input type="date" id="bookingCheckIn" required />
+                  </div>
+                  <div class="field">
+                    <label for="bookingCheckOut">Check‑out</label>
+                    <input type="date" id="bookingCheckOut" required />
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="specialRequests">Special requests (optional)</label>
+                  <textarea
+                    id="specialRequests"
+                    rows="2"
+                    placeholder="Late check‑in, airport pickup, etc."
+                  ></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-full">
+                  Continue to payment
+                </button>
+              </form>
+            </div>
+
+            <aside class="summary-card">
+              <h3>Booking Summary</h3>
+              <div id="summaryContent" class="summary-content empty">
+                <p>No room selected yet. Choose a room first.</p>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="section" id="paymentSection">
+          <div class="section-header">
+            <h2>Payment</h2>
+            <p>Enter your card details to complete the booking.</p>
+          </div>
+
+          <div class="payment-layout">
+            <div class="payment-card">
+              <form id="paymentForm">
+                <div class="field">
+                  <label for="cardName">Name on card</label>
+                  <input
+                    type="text"
+                    id="cardName"
+                    placeholder="John Doe"
+                    required
+                  />
+                </div>
+                <div class="field">
+                  <label for="cardNumber">Card number</label>
+                  <input
+                    type="text"
+                    id="cardNumber"
+                    maxlength="19"
+                    placeholder="4242 4242 4242 4242"
+                    required
+                  />
+                </div>
+                <div class="field-group">
+                  <div class="field">
+                    <label for="expiry">Expiry</label>
+                    <input type="text" id="expiry" placeholder="MM/YY" required />
+                  </div>
+                  <div class="field">
+                    <label for="cvv">CVV</label>
+                    <input
+                      type="password"
+                      id="cvv"
+                      maxlength="4"
+                      placeholder="***"
+                      required
+                    />
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">
+                  Pay &amp; Generate Invoice
+                </button>
+                <p class="note">
+                  This is a demo payment form. No real charges are made.
+                </p>
+              </form>
+            </div>
+
+            <aside class="summary-card">
+              <h3>Payment Summary</h3>
+              <div id="paymentSummaryContent" class="summary-content empty">
+                <p>Complete booking details to see final amount.</p>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section id="invoice" class="section hidden">
+          <div class="section-header header-with-action">
+            <div>
+              <h2>Invoice</h2>
+              <p>Your booking has been confirmed. Save or print this invoice.</p>
+            </div>
+            <button id="printInvoiceButton" class="btn btn-secondary">
+              Print / Save as PDF
+            </button>
+          </div>
+
+          <div id="invoiceCard" class="invoice-card">
+            <!-- Invoice details rendered by JavaScript -->
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span>© <span id="year"></span> GrandStay Hotel. All rights reserved.</span>
+        <span>Demo hotel booking UI (frontend only).</span>
+      </footer>
+    </div>
+
+    <script src="shared.js"></script>
+    <script src="payment-page.js"></script>
+  </body>
+</html>
+

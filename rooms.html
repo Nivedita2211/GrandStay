@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GrandStay Hotel - Rooms</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark">G</span>
+          <div class="brand-text">
+            <span class="brand-name">GrandStay</span>
+            <span class="brand-subtitle">Hotel &amp; Suites</span>
+          </div>
+        </div>
+        <nav class="nav">
+          <a href="index.html">Home</a>
+          <a href="rooms.html">Rooms</a>
+          <a href="payment.html">Payment</a>
+        </nav>
+      </header>
+
+      <main>
+        <section class="section">
+          <div class="section-header">
+            <h2>Available Rooms</h2>
+            <p>
+              Browse all room types and select one to continue with booking.
+            </p>
+          </div>
+
+          <div class="field-group" style="margin-bottom: 10px">
+            <div class="field">
+              <label for="roomsCheckIn">Check‑in</label>
+              <input type="date" id="roomsCheckIn" />
+            </div>
+            <div class="field">
+              <label for="roomsCheckOut">Check‑out</label>
+              <input type="date" id="roomsCheckOut" />
+            </div>
+          </div>
+
+          <div class="field-group" style="margin-bottom: 14px">
+            <div class="field">
+              <label for="roomsGuests">Guests</label>
+              <input
+                type="number"
+                id="roomsGuests"
+                min="1"
+                max="6"
+                value="2"
+              />
+            </div>
+            <div class="field">
+              <label>&nbsp;</label>
+              <button id="roomsFilterButton" class="btn btn-secondary btn-full">
+                Apply Filters
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div id="roomsGrid" class="rooms-grid">
+            <!-- Room cards rendered by JavaScript -->
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span>© <span id="year"></span> GrandStay Hotel. All rights reserved.</span>
+        <span>Demo hotel booking UI (frontend only).</span>
+      </footer>
+    </div>
+
+    <script src="shared.js"></script>
+    <script src="rooms-page.js"></script>
+  </body>
+</html>
+

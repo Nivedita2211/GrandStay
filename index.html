@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GrandStay Hotel - Home</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark">G</span>
+          <div class="brand-text">
+            <span class="brand-name">GrandStay</span>
+            <span class="brand-subtitle">Hotel &amp; Suites</span>
+          </div>
+        </div>
+        <nav class="nav">
+          <a href="index.html">Home</a>
+          <a href="rooms.html">Rooms</a>
+          <a href="payment.html">Payment</a>
+        </nav>
+      </header>
+
+      <main>
+        <section class="hero">
+          <div class="hero-content">
+            <h1>Book your perfect stay in seconds.</h1>
+            <p>
+              Modern rooms, flexible prices, and instant invoice generation. No
+              registration required.
+            </p>
+            <button id="heroBookButton" class="btn btn-primary">
+              Book a Room
+            </button>
+            <div class="hero-badges">
+              <span>✓ Free Wi‑Fi</span>
+              <span>✓ 24/7 Support</span>
+              <span>✓ Secure Payments</span>
+            </div>
+          </div>
+          <div class="hero-card">
+            <h2>Quick Booking</h2>
+            <form id="quickBookingForm" class="inline-form">
+              <div class="field">
+                <label for="checkIn">Check‑in</label>
+                <input type="date" id="checkIn" required />
+              </div>
+              <div class="field">
+                <label for="checkOut">Check‑out</label>
+                <input type="date" id="checkOut" required />
+              </div>
+              <div class="field">
+                <label for="guests">Guests</label>
+                <input
+                  type="number"
+                  id="guests"
+                  min="1"
+                  max="6"
+                  value="2"
+                  required
+                />
+              </div>
+              <button type="submit" class="btn btn-secondary">
+                Search Rooms
+              </button>
+            </form>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span>© <span id="year"></span> GrandStay Hotel. All rights reserved.</span>
+        <span>Demo hotel booking UI (frontend only).</span>
+      </footer>
+    </div>
+
+    <script src="shared.js"></script>
+    <script src="home.js"></script>
+  </body>
+</html>
+
